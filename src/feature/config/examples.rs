@@ -1,5 +1,5 @@
 //! The example scripts scaffolded on first run. They are the single source
-//! of truth: written to `~/.sprawl/default`, embedded in `--info example`,
+//! of truth: written to `~/.sprawl/default`, embedded in `sprawl info example`,
 //! and evaluated by the real engine in tests.
 
 /// The shared shape of the two GitHub pull request scripts. `__TITLE__` and

@@ -1,4 +1,4 @@
-//! The `--info` command: the topic directory or a single topic page.
+//! The `info` command: the topic directory or a single topic page.
 
 use crate::feature::info;
 use std::process::ExitCode;

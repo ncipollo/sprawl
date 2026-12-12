@@ -4,7 +4,7 @@ The code is broken down into four layers:
 
 ## cli
 
-A thin clap router; `cli::router::run` is the entry point `main` calls. No domain logic lives here — it dispatches to `ui::app::run` for the gui (the default, argument-less invocation) and to the `feature::info` pages for `--info`.
+A thin clap router; `cli::router::run` is the entry point `main` calls. No domain logic lives here — it dispatches to `ui::app::run` for the gui (the default, argument-less invocation) and to the `feature::info` pages for `sprawl info`.
 
 ## ui
 

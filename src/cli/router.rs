@@ -23,11 +23,6 @@ use std::time::Duration;
     args_conflicts_with_subcommands = true
 )]
 struct Cli {
-    /// Print documentation and exit. Bare --info lists the available
-    /// topics; --info <TOPIC> prints one.
-    #[arg(long, value_name = "TOPIC", num_args = 0..=1)]
-    info: Option<Option<String>>,
-
     /// Open the app against a sprawl server (started with `sprawl serve`)
     /// instead of running config scripts locally, e.g. http://host:7878.
     #[arg(long, value_name = "URL")]
@@ -42,6 +37,13 @@ enum Command {
     /// Run headless: render every section script on an interval into JSON
     /// under ~/.sprawl/output, and serve the results over HTTP.
     Serve(ServeArgs),
+
+    /// Print documentation for agents and exit. Bare `info` lists the
+    /// available topics; `info <TOPIC>` prints one.
+    Info {
+        /// The topic to print; omit to list every topic.
+        topic: Option<String>,
+    },
 }
 
 #[derive(Debug, Args)]
@@ -62,16 +64,11 @@ struct ServeArgs {
 
 /// Parses the real command line and runs sprawl.
 pub fn run() -> ExitCode {
-    let Cli {
-        info,
-        connect,
-        command,
-    } = Cli::parse();
-    if let Some(topic) = info {
-        return info::run(topic.as_deref());
-    }
-    if let Some(Command::Serve(args)) = command {
-        return serve(args);
+    let Cli { connect, command } = Cli::parse();
+    match command {
+        Some(Command::Serve(args)) => return serve(args),
+        Some(Command::Info { topic }) => return info::run(topic.as_deref()),
+        None => {}
     }
     if let Some(url) = connect {
         return open_remote(&url);
@@ -130,21 +127,24 @@ mod tests {
     fn no_arguments_means_open_the_gui() {
         let cli = Cli::try_parse_from(["sprawl"]).expect("should parse");
 
-        assert_eq!(cli.info, None);
+        assert!(cli.command.is_none());
     }
 
     #[test]
     fn bare_info_asks_for_the_directory() {
-        let cli = Cli::try_parse_from(["sprawl", "--info"]).expect("should parse");
+        let cli = Cli::try_parse_from(["sprawl", "info"]).expect("should parse");
 
-        assert_eq!(cli.info, Some(None));
+        assert!(matches!(cli.command, Some(Command::Info { topic: None })));
     }
 
     #[test]
     fn info_with_a_topic_asks_for_that_page() {
-        let cli = Cli::try_parse_from(["sprawl", "--info", "scripts"]).expect("should parse");
+        let cli = Cli::try_parse_from(["sprawl", "info", "scripts"]).expect("should parse");
 
-        assert_eq!(cli.info, Some(Some("scripts".to_string())));
+        let Some(Command::Info { topic }) = cli.command else {
+            panic!("expected info")
+        };
+        assert_eq!(topic.as_deref(), Some("scripts"));
     }
 
     #[test]
