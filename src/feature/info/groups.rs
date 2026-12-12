@@ -15,7 +15,8 @@ pub fn render() -> String {
      Groups nest one level deep: every entry in a group's items must\n\
      be a tile or a chart. A group inside a group fails the script with\n\
      \"a group cannot contain another group\".\n\n\
-     See also: --info tiles, --info chart, --info scripts, --info example\n"
+     See also (sprawl info <topic>): tiles, chart,\n\
+     scripts, example\n"
         .to_string()
 }
 

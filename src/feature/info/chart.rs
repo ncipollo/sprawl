@@ -47,7 +47,8 @@ pub fn render() -> String {
      An unknown series, plot, size, or scrub token fails the script, as does an\n\
      unknown scrub field, a bad scrub color, or a malformed sample; the error\n\
      names the sample, e.g. \"sample 2: ...\".\n\n\
-     See also: --info tiles, --info groups, --info scripts, --info example\n"
+     See also (sprawl info <topic>): tiles, groups,\n\
+     scripts, example\n"
         .to_string()
 }
 

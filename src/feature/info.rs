@@ -1,4 +1,4 @@
-//! Topic registry for `--info`, so AI agents can walk the documentation
+//! Topic registry for `sprawl info`, so AI agents can walk the documentation
 //! one topic at a time instead of reading a single giant page.
 
 pub mod chart;
@@ -50,13 +50,13 @@ pub const TOPICS: &[Topic] = &[
     },
 ];
 
-/// The page shown for a bare `--info`: every topic and how to read one.
+/// The page shown for a bare `sprawl info`: every topic and how to read one.
 pub fn directory() -> String {
     let mut page = String::from("TOPICS\n");
     for topic in TOPICS {
         page.push_str(&format!("  {:<10}{}\n", topic.name, topic.summary));
     }
-    page.push_str("\nrun: sprawl --info <topic>\n");
+    page.push_str("\nrun: sprawl info <topic>\n");
     page
 }
 
