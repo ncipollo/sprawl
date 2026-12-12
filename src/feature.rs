@@ -2,6 +2,7 @@
 
 pub mod clock;
 pub mod config;
+pub mod debug;
 pub mod info;
 pub mod script;
 pub mod section;

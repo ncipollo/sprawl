@@ -24,7 +24,7 @@ pub fn render() -> String {
      no imports. The shell function is the only way out. Standard\n\
      JavaScript built-ins (JSON, Math, String, Array) are available.\n\n\
      See also (sprawl info <topic>): tiles, groups,\n\
-     chart, example\n"
+     chart, debugging, example\n"
         .to_string()
 }
 
