@@ -2,7 +2,9 @@
 
 pub fn render() -> String {
     "USAGE\n\
-     Running sprawl with no arguments opens the app.\n\n\
+     Running sprawl with no arguments opens the app.\n\
+     sprawl debug <script> runs one script and prints what it\n\
+     returns (see sprawl info debugging).\n\n\
      CONFIG SCRIPTS\n\
      sprawl reads JavaScript files from ~/.sprawl/default. Each *.js\n\
      file is one section: an entry in the left sidebar whose items fill\n\
@@ -17,7 +19,7 @@ pub fn render() -> String {
      Until a script's first run finishes, its sidebar title is derived\n\
      from its file name (my_prs.js is shown as \"My Prs\").\n\n\
      See also (sprawl info <topic>): scripts, tiles,\n\
-     groups, chart, example\n"
+     groups, chart, debugging, example\n"
         .to_string()
 }
 
@@ -36,6 +38,11 @@ mod tests {
 
         assert!(page.contains("my_prs.js"));
         assert!(page.contains("needs_my_review.js"));
+    }
+
+    #[test]
+    fn page_mentions_the_debug_command() {
+        assert!(render().contains("sprawl debug <script>"));
     }
 
     #[test]

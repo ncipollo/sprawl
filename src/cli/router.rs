@@ -1,5 +1,6 @@
 //! Parsing the command line and dispatching to the right command.
 
+use crate::cli::debug;
 use crate::cli::info;
 use crate::feature::config;
 use crate::feature::section::Section;
@@ -10,6 +11,7 @@ use crate::network::server as http;
 use crate::ui::app;
 use clap::{Args, Parser, Subcommand};
 use std::net::{IpAddr, SocketAddr};
+use std::path::PathBuf;
 use std::process::ExitCode;
 use std::sync::Arc;
 use std::time::Duration;
@@ -44,6 +46,13 @@ enum Command {
         /// The topic to print; omit to list every topic.
         topic: Option<String>,
     },
+
+    /// Run one section script and print the section it returns as JSON,
+    /// without opening the app.
+    Debug {
+        /// Path to the script to run.
+        script: PathBuf,
+    },
 }
 
 #[derive(Debug, Args)]
@@ -68,6 +77,7 @@ pub fn run() -> ExitCode {
     match command {
         Some(Command::Serve(args)) => return serve(args),
         Some(Command::Info { topic }) => return info::run(topic.as_deref()),
+        Some(Command::Debug { script }) => return debug::run(&script),
         None => {}
     }
     if let Some(url) = connect {
@@ -145,6 +155,21 @@ mod tests {
             panic!("expected info")
         };
         assert_eq!(topic.as_deref(), Some("scripts"));
+    }
+
+    #[test]
+    fn debug_takes_a_script_path() {
+        let cli = Cli::try_parse_from(["sprawl", "debug", "my.js"]).expect("should parse");
+
+        let Some(Command::Debug { script }) = cli.command else {
+            panic!("expected debug")
+        };
+        assert_eq!(script, PathBuf::from("my.js"));
+    }
+
+    #[test]
+    fn debug_requires_a_script() {
+        assert!(Cli::try_parse_from(["sprawl", "debug"]).is_err());
     }
 
     #[test]

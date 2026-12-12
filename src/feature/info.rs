@@ -2,6 +2,7 @@
 //! one topic at a time instead of reading a single giant page.
 
 pub mod chart;
+pub mod debugging;
 pub mod example;
 pub mod groups;
 pub mod scripts;
@@ -42,6 +43,11 @@ pub const TOPICS: &[Topic] = &[
         name: "chart",
         summary: "The chart item: series kinds, plots, samples, size",
         render: chart::render,
+    },
+    Topic {
+        name: "debugging",
+        summary: "Running one script and printing what it returns",
+        render: debugging::render,
     },
     Topic {
         name: "example",

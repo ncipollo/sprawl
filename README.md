@@ -27,6 +27,15 @@ The server listens on 127.0.0.1 by default and has no authentication; pass
 `--host` to expose it, only on networks you trust. Endpoints: `GET /sections`,
 `GET /sections/{id}`, `POST /sections/{id}/refresh`.
 
+### Agent documentation and debugging
+
+    cargo run -- info                       # list documentation topics
+    cargo run -- info scripts               # print one topic
+    cargo run -- debug ~/.sprawl/default/my_prs.js   # run one script, print the section it returns as JSON
+
+Failures print to stderr and exit non-zero, so stdout stays pipeable. See
+`sprawl info debugging`.
+
 ## Develop
 
     cargo fmt
